@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wadcutter Blues: rewire the pedalboard</title>
+<meta name="description" content="Pull the leads out of our guitarist's pedals, plug them back in any order you like, and hear what happens.">
+<meta name="theme-color" content="#0a0605">
+<meta property="og:title" content="Wadcutter Blues: rewire the pedalboard">
+<meta property="og:description" content="Pull the leads out of our guitarist's pedals and hear what happens.">
+<meta property="og:image" content="https://beezly.github.io/chungy-s-pedal-sim/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/three.core.min.js">
+</head>
+<body class="off">
+<h1 class="sr">Wadcutter Blues pedalboard</h1>
+<canvas id="stage" aria-label="A 3D stage with four guitar pedals, an amp and the leads between them. Everything here can also be worked from the buttons below."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>
+
+<section id="intro">
+  <p>Four pedals, one amp and a box of leads. Pull them out, plug them back in any order and hear what it does to the guitar.</p>
+  <button id="power" disabled>Setting up the stage</button>
+  <p class="note">Makes noise. Mind your headphones.</p>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+<section id="panel" hidden aria-labelledby="panel-name">
+  <header>
+    <div><h2 id="panel-name"></h2><p id="panel-kind"></p></div>
+    <button id="panel-close" class="icon" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </header>
+  <p id="panel-blurb"></p>
+  <figure>
+    <canvas id="scope" width="560" height="150"></canvas>
+    <figcaption><span class="before">Going in</span><span class="after">Coming out</span></figcaption>
+  </figure>
+  <div id="panel-knobs"></div>
+  <div id="panel-actions">
+    <button id="stomp" aria-pressed="false"></button>
+    <button id="earlier">Move earlier</button>
+    <button id="later">Move later</button>
+  </div>
+</section>
+
+<nav id="bar" aria-label="Controls">
+  <button id="play" aria-label="Pause the guitar"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 4h4v16H7zM13 4h4v16h-4z"/><path class="i-play" d="M7 3.5v17l14-8.5z"/></svg></button>
+  <ol id="chain" aria-label="Signal chain, guitar first"></ol>
+  <div id="tools">
+    <button id="reset">Reset</button>
+    <button id="shuffle">Shuffle</button>
+    <button id="share">Share</button>
+  </div>
+</nav>
+<noscript>This page needs JavaScript to run the pedals.</noscript>
+<script>
+function loadFailed() {
+  var b = document.getElementById('power');
+  b.textContent = 'Reload the page';
+  b.disabled = false;
+  b.onclick = function () { location.reload(); };
+  document.querySelector('#intro .note').textContent = 'Some of the gear didn’t arrive. Check your connection and reload.';
+}
+</script>
+<script type="module" src="js/main.js" onerror="loadFailed()"></script>
+</body>
+</html>
