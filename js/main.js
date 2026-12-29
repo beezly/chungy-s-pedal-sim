@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { UNITS, DEFAULT_ORDER } from './config.js';
+import { config, UNITS, DEFAULT_ORDER } from './config.js';
 import { Wiring, unitOf, isInput } from './wiring.js';
 import { Audio } from './audio.js';
 import { Stage } from './stage.js';
@@ -466,6 +466,10 @@ async function init() {
     return { jack, el };
   });
 
+  if (config.credit) {
+    Object.assign($('credit').firstElementChild, { textContent: config.credit.text, href: config.credit.url });
+    $('credit').hidden = false;
+  }
   bindStage($('stage'));
   $('power').addEventListener('click', powerOn);
   $('play').addEventListener('click', () => {

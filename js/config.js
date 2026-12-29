@@ -5,7 +5,13 @@ export const config = {
 
   // The guitar recording. Use a dry DI (no amp, mic or reverb) for the best
   // result. WAV, FLAC or MP3; mono or stereo; it loops.
-  track: 'assets/audio/clean-guitar.wav',
+  track: 'assets/audio/guitar-techs-06.wav',
+  // Shown on the opening screen. The current recording's licence requires it.
+  // Set to null once you use your own recording.
+  credit: {
+    text: 'Guitar recording from Guitar-TECHS by Pedroza et al., trimmed, CC BY 4.0',
+    url: 'https://zenodo.org/records/14963133',
+  },
 
   // Optional: a recorded speaker cabinet impulse response (WAV) to use instead
   // of the built-in one, e.g. 'assets/audio/cab.wav'.

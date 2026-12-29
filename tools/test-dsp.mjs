@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Rig, PEDALS, triodeStage, toneStack, BLACKFACE } from '../js/rig-worklet.js';
+import { config } from '../js/config.js';
 import { makeCabIR, fft } from '../js/cab.js';
 
 const FS = 48000;
@@ -101,7 +102,7 @@ if (only === 'circuits') {
 }
 
 // ── whole-rig checks ──
-const wav = readFileSync(new URL('../assets/audio/clean-guitar.wav', import.meta.url));
+const wav = readFileSync(new URL(`../${config.track}`, import.meta.url));
 const raw = new Int16Array(wav.buffer, wav.byteOffset + 44, (wav.length - 44) >> 1);
 const srcRate = wav.readUInt32LE(24);
 const seconds = raw.length / srcRate;

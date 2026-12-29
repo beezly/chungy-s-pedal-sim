@@ -22,15 +22,15 @@ it. If the address changes, update `og:image` in `index.html`.
 
 | What | Where |
 | --- | --- |
-| Guitar recording | Put the file in `assets/audio/`, set `track` in `js/config.js` |
+| Guitar recording | Put the file in `assets/audio/`, set `track` in `js/config.js`, and `credit` to `null` |
 | Default knob settings, names, descriptions | `UNITS` in `js/config.js` |
 | Default pedal order | `DEFAULT_ORDER` in `js/config.js` |
 | Logo | `assets/logo.webp` |
 | A recorded speaker impulse response | set `cabIR` in `js/config.js` |
 
 The recording should be a **dry DI**: guitar straight into an interface, no amp,
-mic or reverb. Trim it so it loops. The current one is synthesised by
-`tools/make-riff.mjs`.
+mic or reverb. Trim it so it loops. It should be a 16-bit WAV if
+you want `npm test` to use it.
 
 ## How the sound works
 
@@ -49,6 +49,12 @@ Component values are typical published ones, not measurements of particular unit
 Add `?debug` to the address to get `window.sim` in the console.
 
 ## Credits
+
+The guitar is `P3_music/directinput_06` from
+[Guitar-TECHS](https://zenodo.org/records/14963133) by Hegel Pedroza, Wallace
+Abreu, Ryan M. Corey and Iran R. Roman (ICASSP 2025), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 32
+seconds, mixed to mono, low rumble filtered, level raised.
 
 three.js (MIT). Barlow Condensed, Yellowtail, Righteous and Chango fonts (open
 licences, via Fontsource). The pedal and amp names are parodies; this project
