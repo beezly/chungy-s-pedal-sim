@@ -12,11 +12,11 @@ It's a plain static site with nothing to build.
 
 Opening `index.html` straight from disk won't work; browsers block modules there.
 
-## Put it on GitHub Pages
+## Where it lives
 
-Settings, Pages, "Deploy from a branch", `main`, `/ (root)`. Private repos need a
-paid GitHub plan for Pages. If the address isn't
-`beezly.github.io/chungy-s-pedal-sim`, update `og:image` in `index.html`.
+<https://beez.ly/chungy-s-pedal-sim/>, served by GitHub Pages from `main`. Pushing
+to `main` updates it. Keep HTTPS enforced: browsers block the audio engine without
+it. If the address changes, update `og:image` in `index.html`.
 
 ## Swap in the real thing
 
