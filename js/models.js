@@ -157,17 +157,17 @@ export function buildAmp() {
   const W = 15, H = 9.2, D = 4.6;
   const skin = std({ color: 0x141517, roughness: 0.75, bumpMap: tex.texture(tex.tolex(), { srgb: false, repeat: [6, 4] }), bumpScale: 1.4 });
   mesh(new RoundedBoxGeometry(W, H, D, 4, 0.22), skin, group, 0, H / 2 + 0.2, 0);
-  const cloth = mesh(new THREE.PlaneGeometry(W - 1, 5.9, 24, 12), std({ map: tex.texture(tex.grille(), { repeat: [9, 4] }), roughness: 0.55, metalness: 0.35 }), group, 0, 3.75, D / 2 + 0.03);
+  const cloth = mesh(new THREE.PlaneGeometry(W - 1, 5.9, 24, 12), std({ map: tex.texture(tex.grille(), { repeat: [9, 4] }), roughness: 0.55, metalness: 0.35 }), group, 0, 3.75, D / 2 + 0.05);
   const trim = std({ color: 0xc9ccd0, metalness: 0.9, roughness: 0.3 });
   for (const y of [0.76, 6.74]) mesh(new THREE.BoxGeometry(W - 0.9, 0.09, 0.09), trim, group, 0, y, D / 2 + 0.05);
   for (const x of [-1, 1]) mesh(new THREE.BoxGeometry(0.09, 6, 0.09), trim, group, x * (W / 2 - 0.48), 3.75, D / 2 + 0.05);
   // two speakers, just visible through the cloth
   const cones = [-1, 1].map((x) => {
-    const m = mesh(new THREE.CircleGeometry(2.45, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.34, depthWrite: false }), group, x * 3.4, 3.75, D / 2 + 0.04);
+    const m = mesh(new THREE.CircleGeometry(2.45, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.34, depthWrite: false }), group, x * 3.4, 3.75, D / 2 + 0.1);
     m.castShadow = false;
     return m;
   });
-  const badge = mesh(new THREE.PlaneGeometry(5, 1.25), std({ map: tex.texture(tex.ampBadge()), transparent: true, metalness: 0.6, roughness: 0.3 }), group, -2.9, 5.85, D / 2 + 0.12);
+  const badge = mesh(new THREE.PlaneGeometry(5, 1.25), std({ map: tex.texture(tex.ampBadge()), transparent: true, metalness: 0.6, roughness: 0.3 }), group, -2.9, 5.85, D / 2 + 0.17);
   badge.castShadow = false;
 
   // control panel, tilted back like the real thing

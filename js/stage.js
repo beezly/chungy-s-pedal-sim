@@ -21,12 +21,13 @@ export class Stage {
     const pm = new THREE.PMREMGenerator(r);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
-    this.camera = new THREE.PerspectiveCamera(34, 1, 0.5, 200);
+    this.camera = new THREE.PerspectiveCamera(34, 1, 2, 160);
     this.controls = new OrbitControls(this.camera, canvas);
     Object.assign(this.controls, { enablePan: false, enableDamping: true, dampingFactor: 0.08, rotateSpeed: 0.5, zoomSpeed: 0.6 });
     this.power = 0; // 0..1, follows the amp switch
     this.dip = 0; // lights browning out on a bzzt
     this.shake = 0;
+    this.thump = 0;
     this.still = matchMedia('(prefers-reduced-motion: reduce)');
     this.swing = { a: 0, v: 0 };
     this.stomps = {};
@@ -263,7 +264,7 @@ export class Stage {
     this.signLight.intensity = (130 + 120 * P) * (0.6 + 0.4 * flick);
     this.blue.intensity = 130 * P * flick;
     this.red.intensity = 90 * P * flick;
-    this.valves.intensity = 190 * P * P * (0.8 + 0.3 * level);
+    this.valves.intensity = 190 * P * P * (0.8 + 0.3 * this.thump);
     this.spark.intensity *= Math.exp(-dt * 13);
     this.bulbs.forEach((b) => {
       const k = Math.max(0, Math.min(1, P * 2.2 - b.lag)) * (b.lag > 0.4 ? flick : 1 - this.dip * 0.3);
@@ -282,9 +283,9 @@ export class Stage {
     }
     u.amp.lamp.emissiveIntensity = 4 * P * flick;
     u.amp.glow.material.opacity = 0.75 * P * flick;
-    const thump = this.still.matches ? 0 : level;
-    u.amp.cloth.position.z = u.amp.size[2] / 2 + 0.03 + thump * 0.045 * Math.sin(performance.now() * 0.09);
-    u.amp.cones.forEach((c) => c.scale.setScalar(1 + thump * 0.05));
+    // The speakers swell with the music. Smoothed, so it reads as movement, not flicker.
+    this.thump += ((this.still.matches ? 0 : level) - this.thump) * Math.min(1, dt * 9);
+    u.amp.cones.forEach((c) => c.scale.setScalar(1 + this.thump * 0.06));
     const gl = Math.min(1, (state.levels.guitar || 0) * 2.5);
     u.guitar.strings.forEach((s, i) => { s.position.x = (i - 2.5) * 0.2 + (state.playing ? (Math.random() - 0.5) * 0.05 * gl : 0); });
 
